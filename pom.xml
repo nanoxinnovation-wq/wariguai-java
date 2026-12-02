@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.wariguai</groupId>
   <artifactId>wariguai-java</artifactId>
-  <version>1.3.1</version>
+  <version>1.3.2</version>
   <name>Wariguai Java &amp; Kotlin SDK</name>
   <description>Client officiel Wariguai (Java 11+ / Kotlin) sans dépendance : Payin, Payout, Liens, API SMS et Webhooks.</description>
   <properties>

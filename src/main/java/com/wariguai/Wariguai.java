@@ -271,14 +271,16 @@ public class Wariguai {
     private static String toJson(Object value) {
         if (value == null) return "null";
         if (value instanceof Number || value instanceof Boolean) return value.toString();
-        if (value instanceof Map<?, ?> map) {
+        if (value instanceof Map<?, ?>) {
+            Map<?, ?> map = (Map<?, ?>) value;
             StringJoiner sj = new StringJoiner(",", "{", "}");
             for (Map.Entry<?, ?> e : map.entrySet()) {
                 if (e.getValue() != null) sj.add(quote(String.valueOf(e.getKey())) + ":" + toJson(e.getValue()));
             }
             return sj.toString();
         }
-        if (value instanceof Collection<?> col) {
+        if (value instanceof Collection<?>) {
+            Collection<?> col = (Collection<?>) value;
             StringJoiner sj = new StringJoiner(",", "[", "]");
             for (Object item : col) sj.add(toJson(item));
             return sj.toString();
@@ -291,15 +293,15 @@ public class Wariguai {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             switch (c) {
-                case '"' -> sb.append("\\\"");
-                case '\\' -> sb.append("\\\\");
-                case '\n' -> sb.append("\\n");
-                case '\r' -> sb.append("\\r");
-                case '\t' -> sb.append("\\t");
-                default -> {
+                case '"': sb.append("\\\""); break;
+                case '\\': sb.append("\\\\"); break;
+                case '\n': sb.append("\\n"); break;
+                case '\r': sb.append("\\r"); break;
+                case '\t': sb.append("\\t"); break;
+                default:
                     if (c < 0x20) sb.append(String.format("\\u%04x", (int) c));
                     else sb.append(c);
-                }
+                    break;
             }
         }
         return sb.append('"').toString();

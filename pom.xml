@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.wariguai</groupId>
+  <artifactId>wariguai-java</artifactId>
+  <version>1.3.0</version>
+  <name>Wariguai Java &amp; Kotlin SDK</name>
+  <description>Client officiel Wariguai (Java 11+ / Kotlin) sans dépendance : Payin, Payout, Liens, API SMS et Webhooks.</description>
+  <properties>
+    <maven.compiler.release>11</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+</project>
